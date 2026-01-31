@@ -2,7 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#1a1a2e" />
     <title>Railway Game</title>
     <style>
       * {
@@ -10,18 +14,35 @@
         padding: 0;
         box-sizing: border-box;
       }
-      body {
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
         background: #1a1a2e;
+        font-family: system-ui, sans-serif;
+        /* Prevent pull-to-refresh and overscroll */
+        overscroll-behavior: none;
+        touch-action: none;
+      }
+      body {
         display: flex;
         justify-content: center;
         align-items: center;
-        min-height: 100vh;
-        font-family: system-ui, sans-serif;
+        /* Safe area insets for notched phones */
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       }
       #game-container {
-        border: 2px solid #4a4a6a;
         border-radius: 8px;
         overflow: hidden;
+        /* Shadow for depth on larger screens */
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      /* Remove border on small screens for full-bleed feel */
+      @media (max-width: 850px) {
+        #game-container {
+          border-radius: 0;
+          box-shadow: none;
+        }
       }
     </style>
   </head>

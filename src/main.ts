@@ -11,6 +11,18 @@ const config: Phaser.Types.Core.GameConfig = {
   parent: 'game-container',
   backgroundColor: '#1a1a2e',
   pixelArt: true,
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+    min: {
+      width: 320,
+      height: 240,
+    },
+    max: {
+      width: 1600,
+      height: 1200,
+    },
+  },
   physics: {
     default: 'arcade',
     arcade: {
