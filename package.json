@@ -1,0 +1,26 @@
+{
+  "name": "railway-game",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A 2D game interface for Railway",
+  "author": "Taskie <taskie.maybe@proton.me>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "serve dist -l ${PORT:-3000}"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0",
+    "serve": "^14.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
